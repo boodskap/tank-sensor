@@ -9,7 +9,7 @@ A small solar water tank sensor that you can print and build yourself. It sits o
 
 ## What it does
 
-- **Small.** The tank unit is about 74 × 46 mm and stands about 50 mm above the lid.
+- **Small.** The tank unit is about 74 × 46 mm and stands about 53 mm above the lid.
 - **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
 - **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 32 sensors, shows the levels on its display and web page, and passes them on to [Boodskap](https://boodskap.io), an IoT platform, if you want.
 - **Works with LoRaWAN too.** Each sensor can use the home receiver or a LoRaWAN gateway, and you can switch it later without opening it.
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## How it fits together
 
@@ -103,6 +103,37 @@ The diagram is also in [a PDF](docs/wiring_diagrams.pdf) for printing, together 
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Transistor pin orders differ between makers, so check the datasheet for yours.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change. The ultrasonic board stays beside it on the tray and is joined by four short wires.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/tank_sensor_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/tank_sensor_gerbers.zip), the parts list and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview.
+
+**What differs from the wiring above**
+
+- The board has a transistor (Q1) that protects the XIAO from a reversed battery. Check the plug with a meter all the same.
+- Two ceramic 47 µF capacitors take the place of the 100 µF one.
+- The XIAO's D0 does not reach the radio board, so there is no pin to cut. Never plug the two boards onto each other here.
+- The battery's plug is a JST PH with 2 pins, the panel's a JST XH with 2 pins, and the heat switch's a JST XH with 3 pins, of which the outer two are used. The plug pair in the parts list above is another type.
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and the two wires, and cut everything below the board to 2 mm or less.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Solder the ultrasonic board's wires: V+ to its 5V, TR to Trig, EC to Echo, G to GND.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
+
+Lay the board on the tray on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws there, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The older one was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -123,7 +154,7 @@ Test everything on the table first, then close it up. Finish the soldering befor
 
 1. Set the probe in the neck with neutral-cure silicone, collar flush with the end. Let it cure for a day.
 2. Tape the battery to the base with the heat switch touching it, then fix the tray over them with the three 14 mm screws. Shorter ones hardly reach the base.
-3. Strap both boards to the tray.
+3. Strap the boards to the tray.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. Check with a meter that the battery's plus goes to BAT+. These plugs are sold with either wire order, and a reversed battery can destroy the board or catch fire. Then plug it in and close the hood with four 10 mm screws.
@@ -209,9 +240,10 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 | [`firmware/tank_sensor`](firmware/tank_sensor) | The program. `tank_sensor.ino` and `tank_math.h` are about tanks. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, parts list |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too. The board's STEP file contains 3D models of standard parts from KiCad's library, which is CC BY-SA 4.0 with an exception for use in designs.

@@ -1,0 +1,75 @@
+{
+ "case": "../tank_sensor_and_receiver.step",
+ "z": 19.85,
+ "ignore": [
+  "Controller and LoRa radio",
+  "Ultrasonic board"
+ ],
+ "add": [
+  {
+   "name": "Ultrasonic board (size from sellers)",
+   "box": [
+    42,
+    29,
+    13
+   ],
+   "at": [
+    -12,
+    -4.4,
+    17.35
+   ]
+  },
+  {
+   "name": "Sunshade nut",
+   "box": [
+    5.9,
+    5.9,
+    2
+   ],
+   "at": [
+    -27,
+    -14.5,
+    37.4
+   ]
+  },
+  {
+   "name": "Sunshade nut",
+   "box": [
+    5.9,
+    5.9,
+    2
+   ],
+   "at": [
+    -27,
+    14.5,
+    37.4
+   ]
+  },
+  {
+   "name": "Sunshade nut",
+   "box": [
+    5.9,
+    5.9,
+    2
+   ],
+   "at": [
+    27,
+    -14.5,
+    37.4
+   ]
+  },
+  {
+   "name": "Sunshade nut",
+   "box": [
+    5.9,
+    5.9,
+    2
+   ],
+   "at": [
+    27,
+    14.5,
+    37.4
+   ]
+  }
+ ]
+}
