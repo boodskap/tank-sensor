@@ -124,7 +124,7 @@ Test everything on the table first, then close it up. Finish the soldering befor
 3. Strap both boards to the tray.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
-6. Plug in the battery and close the hood with four 10 mm screws.
+6. Check with a meter that the battery's plus goes to BAT+. These plugs are sold with either wire order, and a reversed battery can destroy the board or catch fire. Then plug it in and close the hood with four 10 mm screws.
 7. Take the lid off the tank and put it on the ground. Drill a 35 mm hole in a flat part and wash off the chips.
 8. Fit the gasket, push the neck through, and hand-tighten the nut from below. The lid can be up to about 8 mm thick.
 
