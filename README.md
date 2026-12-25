@@ -11,7 +11,7 @@ A small solar water tank sensor that you can print and build yourself. It sits o
 
 - **Small.** The tank unit is about 74 × 46 mm and stands about 50 mm above the lid.
 - **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
-- **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 32 sensors, shows the levels on its display and web page, and passes them on to Boodskap if you want.
+- **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 32 sensors, shows the levels on its display and web page, and passes them on to [Boodskap](https://boodskap.io), an IoT platform, if you want.
 - **Works with LoRaWAN too.** Each sensor can use the home receiver or a LoRaWAN gateway, and you can switch it later without opening it.
 - **Settings by radio.** The tank's size and the time between readings can be changed from the receiver's web page or from the gateway.
 
