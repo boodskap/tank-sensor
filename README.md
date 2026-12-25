@@ -132,7 +132,10 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
 
-Lay the board on the tray on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws there, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The older one was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
+> [!WARNING]
+> Two steel screw heads of the tray lie only about 0.3 mm from pins under this board. **Stick insulating tape over the tray's screw heads first**, and cut every pin to 2 mm or less. Otherwise the pins can short. Do not use board files from before 25 December 2026, 23:45 India time: in those, two pins touched the heads.
+
+Stick the board to the tray with 2.5 mm foam tape that does not conduct. Then stick a piece of soft foam, about 10 x 15 mm and 5 mm thick, on top of the LoRa board, away from the sunshade's nuts. The closed hood presses on it lightly and keeps the board down. The tray's cable ties do not reach round this board. Put no screws there, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The older one was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
 ## Loading the firmware
 
@@ -154,7 +157,7 @@ Test everything on the table first, then close it up. Finish the soldering befor
 
 1. Set the probe in the neck with neutral-cure silicone, collar flush with the end. Let it cure for a day.
 2. Tape the battery to the base with the heat switch touching it, then fix the tray over them with the three 14 mm screws. Shorter ones hardly reach the base.
-3. Strap the boards to the tray.
+3. Stick the boards to the tray with foam tape that does not conduct. One cable tie through the two slots under the radio boards holds those as well. Leave the other two slots empty: the battery bay's wall blocks the way below them. A piece of soft foam between the ultrasonic board and the hood keeps that board down.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. Check with a meter that the battery's plus goes to BAT+. These plugs are sold with either wire order, and a reversed battery can destroy the board or catch fire. Then plug it in and close the hood with four 10 mm screws.
