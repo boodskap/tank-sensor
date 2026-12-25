@@ -55,7 +55,7 @@ One tank unit costs about **₹2,400** in parts, plus about ₹590 for the case 
 | S8550 or BC327 transistor, 1 kΩ, 100 kΩ, 100 µF 10 V | 1 each | 30 (est.) |
 | **Case and assembly** | | **590 (mostly est., enough for a receiver case too)** |
 | ASA filament, about 100 g | | 110 |
-| M2.5 × 12 mm countersunk screws with nuts (4), M2.5 × 10 mm pan head screws (11) | | 120 |
+| M2.5 × 12 mm countersunk screws with nuts (4), M2.5 × 10 mm pan head screws (4), M2.5 × 14 mm pan head screws (3, for the tray) | | 120 |
 | Neutral-cure silicone, foam tape, cable ties, thin wire, heat-shrink | | 300 |
 | EPDM rubber sheet, 2 mm, for the gasket | 1 | 60 |
 
@@ -117,14 +117,14 @@ Every sensor gets this same program: each one takes its own number from its chip
 
 ## Assembly and mounting
 
-Test everything on the table first, then close it up.
+Test everything on the table first, then close it up. Finish the soldering before the battery goes into the case. If you have to change the battery's plug, cut and join one wire at a time, so that the two never touch.
 
 1. Set the probe in the neck with neutral-cure silicone, collar flush with the end. Let it cure for a day.
-2. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
-3. Strap both boards to the tray and finish the wiring.
+2. Tape the battery to the base with the heat switch touching it, then fix the tray over them with the three 14 mm screws. Shorter ones hardly reach the base.
+3. Strap both boards to the tray.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
-6. Plug in the battery and close the hood with four screws.
+6. Plug in the battery and close the hood with four 10 mm screws.
 7. Take the lid off the tank and put it on the ground. Drill a 35 mm hole in a flat part and wash off the chips.
 8. Fit the gasket, push the neck through, and hand-tighten the nut from below. The lid can be up to about 8 mm thick.
 
