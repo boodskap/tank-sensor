@@ -1,0 +1,215 @@
+# Tank Sensor
+
+A small solar water tank sensor that you can print and build yourself. It sits on top of the tank through a 35 mm hole, measures the water with ultrasound, and sends the level by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway.
+
+![The tank unit on a tank lid, beside the receiver](docs/images/hero.jpg)
+
+> [!IMPORTANT]
+> This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
+
+## What it does
+
+- **Small.** The tank unit is about 74 × 46 mm and stands about 50 mm above the lid.
+- **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
+- **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 32 sensors, shows the levels on its display and web page, and passes them on to Boodskap if you want.
+- **Works with LoRaWAN too.** Each sensor can use the home receiver or a LoRaWAN gateway, and you can switch it later without opening it.
+- **Settings by radio.** The tank's size and the time between readings can be changed from the receiver's web page or from the gateway.
+
+```mermaid
+flowchart LR
+  A[Tank sensor] -- LoRa --> R[Home receiver]
+  B[Tank sensor] -- LoRa --> R
+  C[Tank sensor] -- LoRaWAN --> G[Gateway and network server]
+  R --> D[Display and web page]
+  R -- home Wi-Fi --> S[Boodskap]
+  G --> S
+```
+
+## Contents
+
+[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+
+## How it fits together
+
+![Cutaway of the tank unit on a lid](docs/images/cutaway.png)
+
+![Exploded view of the tank unit with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+
+## Parts and cost
+
+One tank unit costs about **₹2,400** in parts, plus about ₹590 for the case and assembly materials, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
+
+| Part | Qty | About ₹ |
+|---|---|---|
+| **Tank unit** | | **2,404** |
+| Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
+| JSN-SR04T or AJ-SR04M board with waterproof probe ([Probots](https://probots.co.in/waterproof-ultrasonic-distance-sensor-module-jsn-sr04t.html)) | 1 | 399 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
+| S8550 or BC327 transistor, 1 kΩ, 100 kΩ, 100 µF 10 V | 1 each | 30 (est.) |
+| **Case and assembly** | | **590 (mostly est., enough for a receiver case too)** |
+| ASA filament, about 100 g | | 110 |
+| M2.5 × 12 mm countersunk screws with nuts (4), M2.5 × 10 mm pan head screws (11) | | 120 |
+| Neutral-cure silicone, foam tape, cable ties, thin wire, heat-shrink | | 300 |
+| EPDM rubber sheet, 2 mm, for the gasket | 1 | 60 |
+
+You also need a soldering iron and a 35 mm hole saw.
+
+## Printing
+
+Print [`00_fit_gauge_print_first.stl`](hardware/stl/00_fit_gauge_print_first.stl) before anything else. The probe should slide through it, with its collar in the step. The probe's size came from sellers' pages, so yours may differ.
+
+The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up. The two 3MF files in [`hardware`](hardware) hold whole plates for a 256 mm bed, with the receiver's case on them too, and [the STEP file](hardware/tank_sensor_and_receiver.step) is there for changes in CAD.
+
+| File | Copies | Supports |
+|---|---|---|
+| `base_and_neck`, `hood`, `tray`, `sunshade`, `wire_sleeve`, `lid_nut` | 1 each | No |
+| `spacer_print_4` | 4 | No |
+| `gasket_optional_TPU` | 1 | No, print in TPU instead of cutting rubber |
+
+Use ASA for the parts that stand in the sun, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill. Print the spacers solid.
+
+## Wiring
+
+The diagram is also in [a PDF](docs/wiring_diagrams.pdf) for printing, together with the receiver's.
+
+![Tank unit wiring diagram with every part named](docs/images/tank_unit_wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end |
+| Heat switch, second leg | 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end | GND |
+| Panel − | GND |
+| Battery +, through the plug | XIAO BAT+ pad |
+| Battery −, through the plug | XIAO BAT− pad |
+| Transistor emitter | XIAO 3V3 |
+| Transistor collector | Sensor board 5V |
+| Transistor base | D0 through 1 kΩ, and 3V3 through 100 kΩ |
+| Sensor board Trig | D6 |
+| Sensor board Echo | D7 |
+| Sensor board GND | GND |
+| 100 µF capacitor | Across the sensor board's 5V and GND, stripe to GND |
+
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Transistor pin orders differ between makers, so check the datasheet for yours.
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/tank_sensor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
+   ```sh
+   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
+   ```
+4. Open `firmware/tank_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+Every sensor gets this same program: each one takes its own number from its chip. Within about a minute the receiver should show the first reading.
+
+## Assembly and mounting
+
+Test everything on the table first, then close it up.
+
+1. Set the probe in the neck with neutral-cure silicone, collar flush with the end. Let it cure for a day.
+2. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
+3. Strap both boards to the tray and finish the wiring.
+4. Stick the LoRa antenna flat inside the hood's long wall.
+5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
+6. Plug in the battery and close the hood with four screws.
+7. Take the lid off the tank and put it on the ground. Drill a 35 mm hole in a flat part and wash off the chips.
+8. Fit the gasket, push the neck through, and hand-tighten the nut from below. The lid can be up to about 8 mm thick.
+
+## Setting it up
+
+1. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The sensor has its own card there.
+2. Open the card's settings and give it a name and the tank's size in litres.
+3. When the tank is empty and when it is full, press **Use the reading of now** beside the matching distance, or type in the two distances.
+
+The sensor takes new settings with its next report and sends a fresh reading a few seconds later. It reports:
+
+| Name | Meaning |
+|---|---|
+| `level_percent` | 0 to 100, left out when there is no echo |
+| `volume_litres` | from the level and the tank's size |
+| `distance_mm` | sensor to water |
+| `temperature_c` | inside the sensor's housing |
+| `battery_mv`, `charging`, `battery_low` | its battery |
+
+The receiver can pass these on to Boodskap, where each becomes a Signal. Its README says how.
+
+### Settings over USB
+
+Connect the sensor by USB and open the Arduino IDE's Serial Monitor at any speed, with line ending "New Line". Type `help` for the commands and `show` for the settings. Close the Serial Monitor and the sensor starts again with them. While it uses the home receiver, the receiver's web page can change them too.
+
+## Using a LoRaWAN gateway
+
+You need a LoRaWAN gateway in range and a network server, such as The Things Stack or ChirpStack 4. The home receiver is not a LoRaWAN gateway. The firmware is set to India's IN865 band. For another country, change `LORAWAN_REGION` in `config.h`, and check that your antenna and the home receiver's frequency are allowed there.
+
+### 1. Give the sensor its keys
+
+Connect the sensor by USB as [above](#settings-over-usb) and type `show` to see its DevEUI. Register it on your network server as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4, and then type:
+
+```
+joineui 0000000000000000
+appkey  <the 32 digits from the network server>
+link lorawan
+```
+
+You can also set your own `deveui`. For LoRaWAN 1.1, add the `nwkkey` too. Close the Serial Monitor and the sensor restarts and joins. Type `help` for all the commands.
+
+A sensor that has its keys can also be moved later from the receiver's web page: in the sensor's settings, choose **A LoRaWAN gateway**. If it cannot join in six tries, it comes back to the receiver by itself.
+
+### 2. Add the payload formatter
+
+Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks. It gives the same names as the table above.
+
+### 3. Pass the readings on
+
+Boodskap accepts The Things Stack's custom webhook and ChirpStack's HTTP integration, both as JSON, and names the Thing after the DevEUI. Follow the LoRaWAN steps in your Boodskap Space for the address and the authorization header.
+
+### Changing settings from the gateway
+
+Send a downlink on port 1. The sensor takes it after its next reading.
+
+| JSON, with the formatter | Bytes | What it does |
+|---|---|---|
+| `{"period_minutes": 15}` | `00 01 88 0E` | Minutes between readings, 1 to 720 |
+| `{"empty_mm": 1300, "full_mm": 300}` | `00 02 A8 14 03 D8 04` | Sensor to water when empty and when full |
+| `{"capacity_litres": 1000}` | `00 04 D0 0F` | The tank's size |
+| `{"link": "receiver"}` | `02` | Go back to the home receiver |
+
+The sensor keeps within 30 seconds of sending a day, which is The Things Network's fair use limit. On a slow link it therefore reports less often than you asked.
+
+## Limits and cautions
+
+- **Water only.** The electronics are not made for petrol, diesel, solvents or gas. Do not drill or fit this on a tank that has held them.
+- **Blind zone.** The probe cannot measure water closer than about 20 to 25 cm. If your tank fills higher, the [A02YYUW](https://wiki.dfrobot.com/_A02YYUW_Waterproof_Ultrasonic_Sensor_SKU_SEN0311) measures from 3 cm. The firmware supports it (`SENSOR_SENDS_SERIAL`), but the printed neck would need resizing.
+- **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging.
+- **Drinking water.** Filament and ordinary silicone are not certified for contact with drinking water. The neck hangs above the water, but condensation can drip from it.
+- **Upright tanks.** The level is worked out for a tank of even width. A lying cylinder needs another formula.
+- **Range and battery life** have not been measured. The estimate is about 3 mAh a day with the home receiver, or roughly four months without sun. LoRaWAN over a long distance uses more.
+- **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
+- **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/tank_sensor`](firmware/tank_sensor) | The program. `tank_sensor.ino` and `tank_math.h` are about tanks. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
