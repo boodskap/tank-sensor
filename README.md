@@ -99,6 +99,8 @@ The diagram is also in [a PDF](docs/wiring_diagrams.pdf) for printing, together 
 | Sensor board GND | GND |
 | 100 µF capacitor | Across the sensor board's 5V and GND, stripe to GND |
 
+**Cut the XIAO's D0 pin before you join the boards.** The radio board has a button from D0 to GND and a 10 kΩ resistor from D0 to 3V3. If somebody presses that button, it shorts the pin. Cut D0 flush with the black strip (the first pin on the left with the USB socket at the top), and solder the wire for D0 to the XIAO itself. With no battery and no USB, and before the transistor is wired, a meter must not show about 10 kΩ between D0 and 3V3.
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Transistor pin orders differ between makers, so check the datasheet for yours.
 
 ## Loading the firmware
