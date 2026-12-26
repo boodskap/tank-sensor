@@ -255,7 +255,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ![The open box from above, with the tank sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
 
-A snug cardboard box, 125 x 100 x 135 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet. It was made for the older probe and is being changed for this one, so do not order it yet.
+A snug cardboard box, 180 x 170 x 135 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
 
 ## In this repository
 
