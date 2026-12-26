@@ -12,7 +12,7 @@ A small solar water tank sensor that you can print and build yourself. It sits o
 - **Small.** The tank unit is about 74 × 46 mm and stands about 53 mm above the lid.
 - **For tanks that fill high.** The probe reads from 3 cm, so the water may come within about 10 cm of the lid.
 - **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
-- **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 32 sensors, shows the levels on its display and web page, and passes them on to [Boodskap](https://boodskap.io), an IoT platform, if you want.
+- **Works with the home receiver.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) takes up to 64 sensors, shows the levels on its display and web page, and passes them on to [Boodskap](https://boodskap.io), an IoT platform, if you want.
 - **Works with LoRaWAN too.** Each sensor can use the home receiver or a LoRaWAN gateway, and you can switch it later without opening it.
 - **Settings by radio.** The tank's size and the time between readings can be changed from the receiver's web page or from the gateway.
 
@@ -153,13 +153,11 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/tank_sensor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-4. Open `firmware/tank_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do that too when the solar panel is plugged in: to save power the sensor turns its USB part off in the sun, and looks for a computer only every ten minutes. Or unplug the panel first.
+3. Open `firmware/tank_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do that too when the solar panel is plugged in: to save power the sensor turns its USB part off in the sun, and looks for a computer only every ten minutes. Or unplug the panel first.
 
 Every sensor gets this same program: each one takes its own number from its chip. Within about a minute the receiver should show the first reading.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 ## Assembly and mounting
 
