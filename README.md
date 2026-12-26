@@ -4,6 +4,10 @@ A small solar water tank sensor that you can print and build yourself. It sits o
 
 ![The tank unit on a tank lid, beside the receiver](docs/images/hero.jpg)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -114,9 +118,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#tank-sensor).
 
 This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change. The probe's lead is soldered to four holes in it.
 
