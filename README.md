@@ -52,7 +52,7 @@ One tank unit costs about **₹2,400** in parts, plus about ₹590 for the case 
 | KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
-| S8550 or BC327 transistor, 1 kΩ, 100 kΩ, 100 µF 10 V | 1 each | 30 (est.) |
+| S8550 or BC327 transistor, 4.7 kΩ, 100 kΩ, 100 µF 10 V | 1 each | 30 (est.) |
 | **Case and assembly** | | **590 (mostly est., enough for a receiver case too)** |
 | ASA filament, about 100 g | | 110 |
 | M2.5 × 12 mm countersunk screws with nuts (4), M2.5 × 10 mm pan head screws (4), M2.5 × 14 mm pan head screws (3, for the tray) | | 120 |
@@ -93,7 +93,7 @@ The diagram is also in [a PDF](docs/wiring_diagrams.pdf) for printing, together 
 | Battery −, through the plug | XIAO BAT− pad |
 | Transistor emitter | XIAO 3V3 |
 | Transistor collector | Sensor board 5V |
-| Transistor base | D0 through 1 kΩ, and 3V3 through 100 kΩ |
+| Transistor base | D0 through 4.7 kΩ, and 3V3 through 100 kΩ |
 | Sensor board Trig | D6 |
 | Sensor board Echo | D7 |
 | Sensor board GND | GND |
@@ -102,6 +102,8 @@ The diagram is also in [a PDF](docs/wiring_diagrams.pdf) for printing, together 
 **Cut the XIAO's D0 pin before you join the boards.** The radio board has a button from D0 to GND and a 10 kΩ resistor from D0 to 3V3. If somebody presses that button, it shorts the pin. Cut D0 flush with the black strip (the first pin on the left with the USB socket at the top), and solder the wire for D0 to the XIAO itself. With no battery and no USB, and before the transistor is wired, a meter must not show about 10 kΩ between D0 and 3V3.
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Transistor pin orders differ between makers, so check the datasheet for yours.
+
+**Use 4.7 kΩ at the transistor's base, not 1 kΩ** as an earlier version said. The 100 µF capacitor is empty at the start of each measurement. With 1 kΩ, filling it could pull up to about 0.8 A for a moment, more than the XIAO's 3.3 V supply is made for. With 4.7 kΩ the transistor limits this to about 0.05 to 0.17 A, depending on the one you get, and the sensor board still gets the 30 mA or so that it needs. These are calculated values, not measured ones. A unit that is already built with 1 kΩ is worth changing.
 
 ## Circuit board
 
@@ -120,6 +122,7 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 
 - The board has a transistor (Q1) that protects the XIAO from a reversed battery. Check the plug with a meter all the same.
 - Two ceramic 47 µF capacitors take the place of the 100 µF one.
+- Version 0.2 of the board has 4.7 kΩ at the transistor's base (R4), as above. Version 0.1 had 1 kΩ.
 - The XIAO's D0 does not reach the radio board, so there is no pin to cut. Never plug the two boards onto each other here.
 - The battery's plug is a JST PH with 2 pins, the panel's a JST XH with 2 pins, and the heat switch's a JST XH with 3 pins, of which the outer two are used. The plug pair in the parts list above is another type.
 
@@ -147,7 +150,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
    ```sh
    python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
    ```
-4. Open `firmware/tank_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+4. Open `firmware/tank_sensor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do that too when the solar panel is plugged in: to save power the sensor turns its USB part off in the sun, and looks for a computer only every ten minutes. Or unplug the panel first.
 
 Every sensor gets this same program: each one takes its own number from its chip. Within about a minute the receiver should show the first reading.
 
