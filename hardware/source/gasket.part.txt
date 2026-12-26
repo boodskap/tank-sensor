@@ -1,0 +1,12 @@
+partdown 3
+part "Lid gasket" {
+  use base = part("base.part")
+  material "EPDM rubber" (density: 1200 kg/m3)
+  color "#3c4144"
+  made by cut
+  or made by print(walls: 3, infill: 100), material "TPU"
+  param thick = 2 mm in 1..4 mm "Thickness"
+  sketch plan on xy { outline = rect(base.length, base.width, corner: 8 mm) - circle(d: base.neck_d + 1 mm) }
+  sheet = extrude(plan, thick)
+  frame top_face = place(sheet.top, at: [0, 0])
+}

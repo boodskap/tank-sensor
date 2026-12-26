@@ -1,0 +1,20 @@
+partdown 3
+part "Receiver bezel" {
+  use case = part("receiver_case.part")
+  material "PETG"
+  color "#2f6f86"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PLA"
+  param thick = 2 mm in 1.6..3 mm "Thickness"
+
+  // Plate that holds the board in its pocket
+  sketch plan on xy { plate = rect(case.length, 37 mm, corner: 3 mm) }
+  plate = extrude(plan, thick)
+  // Window onto the display and both buttons
+  sketch window_plan on plate.top { window = rect(case.board_x - 4 mm, case.board_y - 4 mm, center: [case.bay / 2, 0], corner: 2 mm) }
+  window = cut(window_plan)
+  window_edge = chamfer(edges(plate.top, window.walls), 1 mm)
+  screws = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [case.length - 8 mm, 32 mm]), d: 2.8 mm)
+  frame back = place(plate.bottom, at: [0, 0])
+  frame print_bed = place(plate.bottom, at: [-case.length / 2 + 8 mm, 0])
+}

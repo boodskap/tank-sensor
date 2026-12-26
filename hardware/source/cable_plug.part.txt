@@ -1,0 +1,12 @@
+partdown 3
+part "Cable plug" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // Closes the neck's end round the probe's cable. Silicone goes over it
+  sketch plan on xy { disc = circle(d: base.collar_d + 0.4 mm) - slot(from: [0, 0], to: [0, 20 mm], width: 4 mm) }
+  disc = extrude(plan, 2.6 mm)
+  frame top_face = place(disc.top, at: [0, 0])
+}

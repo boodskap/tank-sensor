@@ -1,0 +1,14 @@
+partdown 3
+part "Receiver board" {
+  bought
+  designation "Heltec WiFi LoRa 32 V3, 863–928 MHz version, headers not soldered"
+  mass 9 g
+  color "#3b5b7a"
+  // rough: outer size only, from the maker's page
+  sketch plan on xy { outline = rect(50.2 mm, 25.5 mm, corner: 1 mm) }
+  board = extrude(plan, 6.4 mm)
+  sketch screen_plan on board.top { glass = rect(26 mm, 15 mm) }
+  screen = extrude(screen_plan, 3.8 mm)
+  color screen.top "#101418"
+  frame foot = place(board.bottom, at: [0, 0])
+}

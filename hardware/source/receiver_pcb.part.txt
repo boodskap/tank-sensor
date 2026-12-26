@@ -1,0 +1,24 @@
+partdown 3
+part "Receiver circuit board" {
+  bought
+  designation "Circuit board from hardware/pcb with the Heltec WiFi LoRa 32 V3 plugged on"
+  mass 32 g
+  color "#1f5a3a"
+  // rough: outer sizes; the real board is in hardware/pcb
+  sketch plan on xy { outline = rect(72 mm, 30 mm, corner: 1.5 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch rows_plan on board.top { rows = repeat(rect(45.72 mm, 2.5 mm), at: grid(center: [10.95 mm, 0], count: [1, 2], step: [1 mm, 22.86 mm])) }
+  rows = extrude(rows_plan, 11 mm)
+  sketch display_plan on rows.end { display_board = rect(50.2 mm, 25.5 mm, center: [10.9 mm, 0]) }
+  display_board = extrude(display_plan, 1.6 mm)
+  sketch screen_plan on display_board.end { glass = rect(27.4 mm, 18.4 mm, center: [2.45 mm, 0]) }
+  screen = extrude(screen_plan, 5 mm)
+  color screen.end "#101418"
+  sketch small_plan on board.top {
+    button = rect(6 mm, 6 mm, center: [-24.75 mm, 7.15 mm])
+    buzzer = circle(d: 12 mm, center: [-24.8 mm, -5.2 mm])
+    light = circle(d: 3 mm, center: [-17 mm, 6.27 mm])
+  }
+  small = extrude(small_plan, 8 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}

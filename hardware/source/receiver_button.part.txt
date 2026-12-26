@@ -1,0 +1,18 @@
+partdown 3
+part "Receiver button cap" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PLA"
+  // From the push button to 1.5 mm in front of the bezel, with 0.3 mm of play. File the thin end if it presses all the time.
+  param below = 9.6 mm in 8..12 mm "Length below the bezel"
+  sketch collar_plan on xy { collar = circle(d: 9.4 mm) }
+  collar = extrude(collar_plan, 1.5 mm)
+  sketch front_plan on collar.end { front = circle(d: 7 mm) }
+  front = extrude(front_plan, 3.5 mm)
+  front_edge = fillet(edges(front.end), 0.6 mm)
+  sketch stem_plan on collar.start { stem = circle(d: 5 mm) }
+  stem = extrude(stem_plan, below - 1.5 mm)
+  frame collar_top = place(collar.end, at: [0, 0])
+  frame print_bed = place(front.end, at: [0, 0])
+}

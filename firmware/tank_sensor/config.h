@@ -39,14 +39,14 @@ constexpr const char* PRODUCT_NAME = "Tank";
 static const sensorlink::Item PRODUCT_SETTINGS[] = {
     {sensorlink::kPeriodS, 600},
     {sensorlink::kEmptyMm, 1300},  // sensor face to water when empty
-    {sensorlink::kFullMm, 300},    // sensor face to water when full
+    {sensorlink::kFullMm, 120},    // sensor face to water when full
     {sensorlink::kCapacityLitres, 1000},
 };
 
-// 0: JSN-SR04T or AJ-SR04M board as sold (trigger and echo pins).
-// 1: A02YYUW, or any board set to send its readings by itself at 9600 baud.
-#define SENSOR_SENDS_SERIAL 0
-constexpr uint16_t SENSOR_NEAREST_MM = 200;  // 30 for the A02YYUW
+// 1: A02YYUW, or any probe that sends its readings by itself at 9600 baud.
+// 0: JSN-SR04T or AJ-SR04M board as sold (trigger and echo pins). Set SENSOR_NEAREST_MM to 200.
+#define SENSOR_SENDS_SERIAL 1
+constexpr uint16_t SENSOR_NEAREST_MM = 30;
 constexpr uint16_t SENSOR_FARTHEST_MM = 4500;
 
 // Battery limits for a 3.7 V lithium cell

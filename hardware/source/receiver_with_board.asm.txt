@@ -1,0 +1,13 @@
+partdown 3
+assembly "Receiver with circuit board" {
+  use case = part("receiver_board_case.part")
+  use bezel = part("receiver_board_bezel.part")
+  use button = part("receiver_button.part")
+  use board = part("receiver_pcb.part")
+  use antenna = part("antenna.part")
+  joint bezel_on = fixed(case.face, bezel.back)
+  joint button_in = fixed(bezel.button_seat, button.collar_top)
+  joint board_in = fixed(case.board_seat, board.foot, offset_a: place(origin: [case.bay / 2, 0, 0], z: [0, 0, 1]))
+  frame socket_out = place(origin: [-case.length / 2 - 0.5 mm, 0.026 mm, 22.187 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  joint antenna_on = fixed(socket_out, antenna.foot)
+}

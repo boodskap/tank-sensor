@@ -1,0 +1,52 @@
+partdown 3
+part "Receiver case for the circuit board" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  param board_x = 72 mm in 60..90 mm "Circuit board length"
+  param board_y = 30 mm in 26..40 mm "Circuit board width"
+  param deep = 22.5 mm in 18..23 mm "Pocket depth"
+  // Room beside the board for the antenna socket
+  let bay = 16 mm
+  let room_x = board_x + 0.8 mm + bay
+  let room_y = board_y + 0.8 mm
+  let length = room_x + 6.4 mm
+  let mid_face = [0, -9.5 mm, 27.687 mm]
+
+  // Desk wedge with its face leaning back 30 degrees; it prints standing on its left end
+  sketch side_view on yz { wedge = polygon([[-20 mm, 0], [22 mm, 0], [22 mm, 32 mm], [10 mm, 45.873 mm], [1 mm, 45.873 mm], [-20 mm, 9.5 mm]], corner: [2 mm, 2 mm, 3 mm, 3 mm, 2 mm, 1.5 mm]) }
+  body = extrude(side_view, length, both: true)
+
+  sketch pocket_plan on body.side(wedge.edge[4]) at mid_face { room = rect(room_x, room_y) }
+  pocket = cut(pocket_plan, depth: deep)
+  // Way out for the USB-C plug, open to the front
+  sketch usb_plan on body.side(wedge.edge[4]) at mid_face { slot = rect(12 mm, 13 mm, center: [length / 2 - 3 mm, 0]) }
+  usb_slot = cut(usb_plan, depth: 9 mm)
+  // Three posts, 3 mm high, carry the board. The outer two run into the pocket's walls.
+  sketch posts_plan on pocket.floor at mid_face {
+    a = rect(6.4 mm, 7.4 mm, center: [bay / 2 - 33 mm, 12.3 mm])
+    b = rect(6.4 mm, 7.4 mm, center: [bay / 2 - 33 mm, -12.3 mm])
+    c = circle(d: 6.4 mm, center: [bay / 2 + 31.6 mm, 0])
+  }
+  posts = extrude(posts_plan, 3 mm)
+  // Pilot holes for the board's M2.5 x 5 screws
+  sketch board_pilots_plan on posts.end at mid_face {
+    a = circle(d: 2.1 mm, center: [bay / 2 - 33 mm, 12 mm])
+    b = circle(d: 2.1 mm, center: [bay / 2 - 33 mm, -12 mm])
+    c = circle(d: 2.1 mm, center: [bay / 2 + 31.6 mm, 0])
+  }
+  board_pilots = cut(board_pilots_plan, depth: 5 mm)
+  // Hole for the SMA antenna socket
+  frame socket = place(origin: [-length / 2, 0.026 mm, 22.187 mm], z: [-1, 0, 0])
+  sma_hole = hole(socket, at: [0, 0], d: 6.6 mm, depth: 5 mm)
+  // Pilot holes for the bezel's M2.5 screws
+  sketch pilots_plan on body.side(wedge.edge[4]) at mid_face { pins = repeat(circle(d: 2.1 mm), at: grid(center: [0, 0], count: [2, 2], step: [length - 8 mm, 36.4 mm])) }
+  pilots = cut(pilots_plan, depth: 8 mm)
+
+  frame face = place(body.side(wedge.edge[4]), at: mid_face, x: [1, 0, 0])
+  frame board_seat = place(posts.end, at: mid_face, x: [1, 0, 0])
+  frame foot = place(body.bottom, at: [0, 0])
+  frame print_bed = place(body.start, at: [0, 5 mm])
+}

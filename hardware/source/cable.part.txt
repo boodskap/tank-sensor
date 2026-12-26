@@ -1,0 +1,10 @@
+partdown 3
+part "Probe cable" {
+  bought
+  designation "Part of the A02YYUW: cable, 30 cm on the maker's drawing"
+  mass 3 g
+  color "#24282b"
+  // Origin: where the cable leaves the rubber sleeve. It runs along +y and turns up into the neck
+  run = tube([[0, 0, 0], [0, 7.8 mm, 0], [0, 7.8 mm, -27 mm]], d: 3.6 mm, bend: 5 mm)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

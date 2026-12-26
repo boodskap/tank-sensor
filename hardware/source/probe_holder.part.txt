@@ -1,0 +1,40 @@
+partdown 3
+part "Lid nut and probe holder" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#2f6f86"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  // The nut is this high so that the neck never comes out below it, even on a 2 mm lid
+  param height = 26 mm in 14..60 mm "Height"
+  param play = 1.4 mm in 0.6..1.8 mm "Thread play across the diameter"
+  param reach = 36 mm in 34..60 mm "Neck to the middle of the probe"
+  let across = base.neck_d + 15 mm
+  let thick = 4 mm
+
+  // Plate that the probe's back lies on. The probe hangs beside the neck, so its cable can turn up into it
+  sketch plate_plan on xy {
+    plate = circle(d: across) + rect(52 mm, reach - 8 mm, center: [0, -reach / 2 + 2 mm], corner: 3 mm) + rect(86 mm, 24 mm, center: [0, -reach], corner: 6 mm)
+  }
+  plate = extrude(plate_plan, thick)
+  // Hand grip with finger scallops
+  sketch grip_plan on xy(thick) { grip = circle(d: across) - spin(circle(d: 10 mm, center: [across / 2 + 2.5 mm, 0]), count: 10) }
+  ring = extrude(grip_plan, height - thick)
+  bore = hole(ring.top, at: [0, 0], d: base.neck_d + play - 2 * base.thread_deep)
+  // Lead-in so that it starts easily
+  lead_high = chamfer(edges(ring.top, bore.wall), 1.6 mm)
+  turns = thread(bore.wall, pitch: base.pitch, depth: base.thread_deep)
+
+  // Relief for the rubber sleeve on the probe's cable
+  sketch relief_plan on plate.bottom { run = rect(11 mm, 12 mm, center: [0, 17 mm]) }
+  relief = cut(relief_plan, depth: 1.2 mm)
+  // M3 screws and lock nuts through the probe's ears
+  ear_screws = hole(plate.bottom, at: [[-36.3 mm, reach], [36.3 mm, reach]], d: 3.4 mm)
+  // Two pairs of slots: cable ties hold the spare cable on top of the plate
+  sketch ties_plan on plate.bottom { ties = repeat(rect(1.8 mm, 3.6 mm), at: [[-22 mm, reach - 3 mm], [-13 mm, reach - 3 mm], [13 mm, reach - 3 mm], [22 mm, reach - 3 mm]]) }
+  ties = cut(ties_plan)
+
+  frame top_face = place(ring.top, at: [0, 0])
+  frame probe_seat = place(origin: [0, 0 mm - reach, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

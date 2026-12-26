@@ -1,0 +1,27 @@
+partdown 3
+part "Receiver bezel for the circuit board" {
+  use case = part("receiver_board_case.part")
+  material "PETG"
+  color "#2f6f86"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PLA"
+  param thick = 2 mm in 1.6..3 mm "Thickness"
+
+  sketch plan on xy { plate = rect(case.length, 41.4 mm, corner: 3 mm) }
+  plate = extrude(plan, thick)
+  // Window onto the display and its two small buttons
+  sketch window_plan on plate.top { window = rect(46 mm, 21.5 mm, center: [18.9 mm, 0], corner: 2 mm) }
+  window = cut(window_plan)
+  window_edge = chamfer(edges(plate.top, window.walls), 1 mm)
+  // The large button, the warning light and the buzzer
+  sketch holes_plan on plate.top {
+    button = circle(d: 7.6 mm, center: [-16.75 mm, 7.15 mm])
+    light = circle(d: 3.4 mm, center: [-9 mm, 6.27 mm])
+    sound = repeat(circle(d: 2 mm), at: ring(center: [-16.8 mm, -5.2 mm], count: 5, d: 7 mm))
+  }
+  holes = cut(holes_plan)
+  screws = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [case.length - 8 mm, 36.4 mm]), d: 2.8 mm)
+  frame back = place(plate.bottom, at: [0, 0])
+  frame button_seat = place(origin: [-16.75 mm, 7.15 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [-case.length / 2 + 8 mm, 0])
+}

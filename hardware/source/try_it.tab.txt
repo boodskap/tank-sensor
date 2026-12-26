@@ -1,0 +1,184 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Fill the tank and watch the reading",
+ "place": "patio",
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "424 mm"
+  ]
+ },
+ "props": {
+  "tank": {
+   "material": "polycarbonate",
+   "finish": "glass",
+   "color": "#cfe3e8",
+   "fixed": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "200 mm",
+       0
+      ],
+      [
+       "200 mm",
+       "420 mm"
+      ]
+     ],
+     "wall": "4 mm"
+    }
+   ]
+  },
+  "lid": {
+   "material": "polyethylene",
+   "color": "#2b4a55",
+   "fixed": true,
+   "at": [
+    0,
+    0,
+    "418 mm"
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "17.5 mm",
+       0
+      ],
+      [
+       "206 mm",
+       0
+      ],
+      [
+       "206 mm",
+       "4 mm"
+      ],
+      [
+       "17.5 mm",
+       "4 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  "display": {
+   "material": "glass",
+   "color": "#0b1013",
+   "fixed": true,
+   "at": [
+    "receiver.board",
+    0,
+    0,
+    "10.4 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "24 mm",
+      "13 mm",
+      "0.6 mm"
+     ]
+    }
+   ]
+  }
+ },
+ "vessels": {
+  "tank": {
+   "volume": "3 l"
+  }
+ },
+ "taps": {
+  "inlet": {
+   "at": [
+    "-150 mm",
+    0,
+    "400 mm"
+   ],
+   "d": "20 mm",
+   "rate": "flow"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "water": {
+    "volume": "tank"
+   }
+  },
+  "loop": {
+   "depth": "water / (pi * 196 mm * 196 mm)",
+   "gap": "369.5 mm - depth",
+   "level": "clamp((365 mm - gap) / (365 mm - 60 mm) * 100, 0, 100)"
+  },
+  "outputs": [
+   {
+    "screen": "display",
+    "text": "{level}%"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-22 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "300 mm"
+  ],
+  "span": "900 mm"
+ },
+ "scenes": [
+  {
+   "title": "Fill the tank",
+   "duration": "10 s",
+   "expect": [
+    "volume of tank over 15 l"
+   ],
+   "inputs": [],
+   "sliders": [
+    {
+     "name": "Inlet tap",
+     "id": "flow",
+     "range": [
+      0,
+      "3 l/s"
+     ],
+     "value": "2 l/s",
+     "step": "0.1 l/s",
+     "shownAs": "liquidFlow"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Level",
+     "signal": "level",
+     "unit": "%"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "button": "Start again",
+     "restarts": true
+    }
+   ]
+  }
+ ]
+}

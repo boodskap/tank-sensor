@@ -4,8 +4,8 @@
 #include "sensor_node.h"
 #include "tank_math.h"
 
-// Ultrasonic board
-constexpr uint8_t PIN_SENSOR_POWER = D0;  // PNP transistor: LOW switches the board on
+// Ultrasonic probe. An A02YYUW has its RX on D6 and its TX on D7
+constexpr uint8_t PIN_SENSOR_POWER = D0;  // PNP transistor: LOW switches the probe on
 constexpr uint8_t PIN_SENSOR_TRIGGER = D6;
 constexpr uint8_t PIN_SENSOR_ECHO = D7;
 
@@ -13,7 +13,7 @@ void sensorPower(bool on) {
   if (on) {
     digitalWrite(PIN_SENSOR_POWER, LOW);
   } else {
-    // Hold no pin HIGH, or current would leak into the unpowered board.
+    // Hold no pin HIGH, or current would leak into the unpowered probe.
     pinMode(PIN_SENSOR_TRIGGER, INPUT);
     pinMode(PIN_SENSOR_ECHO, INPUT);
     digitalWrite(PIN_SENSOR_POWER, HIGH);
@@ -24,12 +24,12 @@ bool isUsable(uint32_t mm) { return mm >= SENSOR_NEAREST_MM && mm <= SENSOR_FART
 
 #if SENSOR_SENDS_SERIAL
 size_t takeReadings(uint16_t* out, size_t wanted, float) {
-  size_t count = 0;
-  Serial1.begin(9600);
+  size_t count = 0, heard = 0;
+  Serial1.begin(9600);  // holds D6 high, and then the probe sends its steadier, filtered values
   const uint32_t start = millis();
   uint8_t frame[4];
   size_t have = 0;
-  while (count < wanted && millis() - start < 2500) {
+  while (count < wanted && millis() - start < 3500) {
     if (!Serial1.available()) {
       delay(5);
       continue;
@@ -40,7 +40,8 @@ size_t takeReadings(uint16_t* out, size_t wanted, float) {
     have = 0;
     if (static_cast<uint8_t>(frame[0] + frame[1] + frame[2]) != frame[3]) continue;
     const uint16_t mm = (frame[1] << 8) | frame[2];
-    if (isUsable(mm)) out[count++] = mm;
+    // The first reading after power-up may be wrong, so it is dropped.
+    if (heard++ > 0 && isUsable(mm)) out[count++] = mm;
   }
   Serial1.end();
   return count;

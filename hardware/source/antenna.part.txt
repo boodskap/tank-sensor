@@ -1,0 +1,12 @@
+partdown 3
+part "Antenna" {
+  bought
+  designation "868 MHz antenna with hinged SMA plug, and a U.FL to SMA panel cable, 10 cm"
+  mass 12 g
+  color "#33383c"
+  sketch plug_plan on xy { plug = circle(d: 9 mm) }
+  plug = extrude(plug_plan, 12 mm)
+  // rough: hinge drawn at a right angle, height varies by seller
+  whip = tube(along: [[0, 0, 12 mm], [0, 0, 18 mm], [0, 100 mm, 18 mm]], d: 9 mm, bend: 0)
+  frame foot = place(plug.start, at: [0, 0])
+}

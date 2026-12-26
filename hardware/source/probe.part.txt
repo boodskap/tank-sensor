@@ -1,0 +1,23 @@
+partdown 3
+part "Ultrasonic probe" {
+  bought
+  designation "DFRobot A02YYUW (SEN0311), waterproof ultrasonic sensor, 3 to 450 cm, UART"
+  mass 47 g
+  color "#33383c"
+  // Sizes from the maker's drawing. Origin: middle of the flat back. The two eyes look along +z
+  sketch ears_plan on xy {
+    ears = slot(from: [-36.3 mm, 0], to: [36.3 mm, 0], width: 12 mm) - circle(d: 3.2 mm, center: [-36.3 mm, 0]) - circle(d: 3.2 mm, center: [36.3 mm, 0])
+  }
+  ears = extrude(ears_plan, 4 mm)
+  sketch body_plan on xy { outline = rect(63.6 mm, 29.6 mm, corner: 4 mm) }
+  body = extrude(body_plan, 12.5 mm)
+  sketch rims_plan on body.top { rims = circle(d: 18 mm, center: [-17 mm, 0]) + circle(d: 18 mm, center: [17 mm, 0]) }
+  rims = extrude(rims_plan, 4 mm)
+  sketch eyes_plan on xy(16.5 mm) { eyes = circle(d: 12.5 mm, center: [-17 mm, 0]) + circle(d: 12.5 mm, center: [17 mm, 0]) }
+  eyes = extrude(eyes_plan, 2 mm)
+  // Rubber sleeve where the cable leaves the long side
+  sketch sleeve_plan on xz(14.4 mm) { ring = circle(d: 7.6 mm, center: [0, 4 mm]) }
+  sleeve = extrude(sleeve_plan, 13.8 mm)
+  frame cable_out = place(origin: [0, -28.2 mm, 4 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

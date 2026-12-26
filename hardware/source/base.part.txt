@@ -1,0 +1,62 @@
+partdown 3
+part "Base and threaded neck" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+
+  param length = 74 mm in 74..110 mm "Body length"
+  param width = 46 mm in 46..80 mm "Body width"
+  param neck_d = 33 mm in 31..45 mm "Neck thread diameter"
+  param neck_length = 30 mm in 26..60 mm "Neck length below the lid"
+  // rough: probe sizes are from sellers' pages. Print the fit gauge first and set these to the probe in hand.
+  param probe_d = 21.5 mm in 14..28 mm "Probe body diameter"
+  param collar_d = 25 mm in 16..30 mm "Probe collar diameter"
+  param pitch = 3 mm in 2..4 mm "Thread pitch"
+  let thread_deep = 1.6 mm
+  let plug_x = length - 4.5 mm
+  let plug_y = width - 4.5 mm
+  let plug_top = 9.25 mm
+
+  // Flat foot that squeezes the gasket on the tank lid
+  sketch foot_plan on xy { outline = rect(length, width, corner: 8 mm) }
+  foot = extrude(foot_plan, 2 mm)
+
+  // Sloped shoulder: sheds rain, and prints without supports
+  sketch slope_low on xy(2 mm) { outline = rect(length, width, corner: 8 mm) }
+  sketch slope_high on xy(4.25 mm) { outline = rect(plug_x, plug_y, corner: 5.75 mm) }
+  shoulder = loft([slope_low, slope_high])
+
+  // Plug that the hood slides over
+  sketch plug_plan on xy(4.25 mm) { outline = rect(plug_x, plug_y, corner: 5.75 mm) }
+  plug = extrude(plug_plan, plug_top - 4.25 mm)
+
+  // Neck that goes through the hole in the lid
+  sketch neck_plan on foot.bottom { ring = circle(d: neck_d) }
+  neck = extrude(neck_plan, neck_length - 5 mm)
+  // Plain nose, smaller than the thread, so the nut slips on
+  sketch nose_plan on neck.end { ring = circle(d: neck_d - 2 * thread_deep - 0.2 mm) }
+  nose = extrude(nose_plan, 5 mm)
+
+  // Bore that holds the probe body and leads its cable up
+  bore = hole(plug.top, at: [0, 0], d: probe_d + 0.8 mm)
+  // Step that stops the probe's collar flush with the end
+  sketch collar_plan on nose.end { ring = circle(d: collar_d + 0.8 mm) }
+  collar_seat = cut(collar_plan, depth: 3 mm)
+
+  // Channel that takes the cable out from under the battery
+  sketch channel_plan on plug.top { run = slot(from: [0, 0], to: [-23 mm, 11.5 mm], width: 6 mm) }
+  cable_channel = cut(channel_plan, depth: 5 mm)
+
+  // Pilot holes for the M2.5 screws through the hood
+  front_pilots = hole(plug.front, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.1 mm, depth: 8 mm)
+  back_pilots = hole(plug.back, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.1 mm, depth: 8 mm)
+  // Pilot holes for the M2.5 screws through the tray
+  tray_pilots = hole(plug.top, at: [[-31 mm, 15.5 mm], [31 mm, 15.5 mm], [31 mm, -15.5 mm]], d: 2.1 mm, depth: 7 mm)
+
+  // Coarse thread that suits a filament print
+  neck_thread = thread(neck.sides, pitch: pitch, depth: thread_deep)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plug.top, at: [0, -15 mm])
+}

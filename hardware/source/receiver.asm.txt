@@ -1,0 +1,12 @@
+partdown 3
+assembly "Receiver" {
+  use case = part("receiver_case.part")
+  use bezel = part("receiver_bezel.part")
+  use board = part("receiver_board.part")
+  use antenna = part("antenna.part")
+  joint bezel_on = fixed(case.face, bezel.back)
+  // Lifted on 1 mm of foam tape
+  joint board_in = fixed(case.board_seat, board.foot, offset_a: place(origin: [case.bay / 2, 0, 1 mm], z: [0, 0, 1]))
+  frame socket_out = place(origin: [-case.length / 2 - 0.5 mm, -5.5 mm, 18.57 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  joint antenna_on = fixed(socket_out, antenna.foot)
+}

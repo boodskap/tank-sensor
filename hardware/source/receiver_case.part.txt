@@ -1,0 +1,44 @@
+partdown 3
+part "Receiver case" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  param board_x = 50.2 mm in 45..70 mm "Board length"
+  param board_y = 25.5 mm in 20..35 mm "Board width"
+  param deep = 11.5 mm in 9..13 mm "Pocket depth"
+  // Room beside the board for the antenna socket
+  let bay = 16 mm
+  let room_x = board_x + 0.8 mm + bay
+  let length = room_x + 6.4 mm
+  let mid_face = [0, -10.5 mm, 21.454 mm]
+
+  // Desk wedge with its face leaning back 30 degrees; it prints standing on its left end
+  sketch side_view on yz { wedge = polygon([[-20 mm, 0], [16 mm, 0], [8 mm, 37.909 mm], [-1 mm, 37.909 mm], [-20 mm, 5 mm]], corner: [2 mm, 2 mm, 3 mm, 2 mm, 1.5 mm]) }
+  body = extrude(side_view, length, both: true)
+
+  // Pocket for the board and the antenna socket
+  sketch pocket_plan on body.side(wedge.edge[3]) at mid_face { room = rect(room_x, board_y + 0.8 mm) }
+  pocket = cut(pocket_plan, depth: deep)
+  // Way out for the USB-C plug, open to the front so that its height does not matter
+  sketch usb_plan on body.side(wedge.edge[3]) at mid_face { slot = rect(12 mm, 13 mm, center: [length / 2 - 3 mm, 0]) }
+  usb_slot = cut(usb_plan, depth: deep)
+  // Two ribs that stop the board sliding toward the antenna socket
+  sketch ribs_plan on pocket.floor at mid_face {
+    a = rect(1.6 mm, 2.2 mm, center: [bay / 2 - board_x / 2 - 1.4 mm, board_y / 2 - 0.6 mm])
+    b = rect(1.6 mm, 2.2 mm, center: [bay / 2 - board_x / 2 - 1.4 mm, -board_y / 2 + 0.6 mm])
+  }
+  ribs = extrude(ribs_plan, deep - 1 mm)
+  // Hole for the SMA antenna socket
+  frame socket = place(origin: [-length / 2, -5.5 mm, 18.57 mm], z: [-1, 0, 0])
+  sma_hole = hole(socket, at: [0, 0], d: 6.6 mm, depth: 5 mm)
+  // Pilot holes for the bezel's M2.5 screws
+  sketch pilots_plan on body.side(wedge.edge[3]) at mid_face { pins = repeat(circle(d: 2.1 mm), at: grid(center: [0, 0], count: [2, 2], step: [length - 8 mm, 32 mm])) }
+  pilots = cut(pilots_plan, depth: 8 mm)
+
+  frame face = place(body.side(wedge.edge[3]), at: mid_face, x: [1, 0, 0])
+  frame board_seat = place(pocket.floor, at: mid_face, x: [1, 0, 0])
+  frame foot = place(body.bottom, at: [0, 0])
+  frame print_bed = place(body.start, at: [0, 5 mm])
+}
